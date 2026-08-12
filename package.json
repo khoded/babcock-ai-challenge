@@ -1,0 +1,13 @@
+{
+  "name": "babcock-ai-challenge",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:health": "npm --workspace apps/health-voice-journal run dev",
+    "dev:finance": "npm --workspace apps/finance-expense-sorter run dev",
+    "dev:technology": "npm --workspace apps/technology-offline-helpdesk run dev",
+    "dev:sustainability": "npm --workspace apps/sustainability-recycling-assistant run dev",
+    "build": "npm run build --workspaces --if-present"
+  }
+}
