@@ -1,0 +1,9 @@
+{
+  "name": "sustainability-recycling-assistant",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"dev":"vite","build":"vite build"},
+  "dependencies": {"@huggingface/transformers":"4.2.0"},
+  "devDependencies": {"vite":"^7.0.0"}
+}
