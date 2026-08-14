@@ -1,12 +1,10 @@
 import './style.css';
-import { env, pipeline } from '@huggingface/transformers';
+import { pipeline } from '@huggingface/transformers';
+import { configureTransformers, preferredDevice } from '../../../shared/transformers-config.js';
+import { MODELS } from '../../../shared/models.config.js';
 
-const mode = import.meta.env.VITE_MODEL_MODE || 'remote';
-env.allowLocalModels = true;
-env.localModelPath = '/models/';
-env.allowRemoteModels = mode !== 'local';
-
-const MODEL = 'MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33';
+const mode = configureTransformers();
+const MODEL = MODELS.finance.id;
 let classifier;
 
 document.querySelector('#app').innerHTML = `
@@ -34,7 +32,7 @@ run.onclick = async () => {
   try {
     if (!classifier) {
       status.textContent = 'Loading model… first run may download model files.';
-      classifier = await pipeline('zero-shot-classification', MODEL, { device: navigator.gpu ? 'webgpu' : 'wasm' });
+      classifier = await pipeline(MODELS.finance.task, MODEL, { device: preferredDevice() });
     }
     const lines = document.querySelector('#text').value.split('\n').map(x=>x.trim()).filter(Boolean);
     const labels = document.querySelector('#labels').value.split(',').map(x=>x.trim()).filter(Boolean);

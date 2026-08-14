@@ -1,11 +1,10 @@
 import './style.css';
-import { env, pipeline } from '@huggingface/transformers';
+import { pipeline } from '@huggingface/transformers';
+import { configureTransformers, preferredDevice } from '../../../shared/transformers-config.js';
+import { MODELS } from '../../../shared/models.config.js';
 
-const mode = import.meta.env.VITE_MODEL_MODE || 'remote';
-env.allowLocalModels = true;
-env.localModelPath = '/models/';
-env.allowRemoteModels = mode !== 'local';
-const MODEL = 'Supabase/gte-small';
+const mode = configureTransformers();
+const MODEL = MODELS.technology.id;
 let embedder;
 
 const docs = [
@@ -33,7 +32,7 @@ const status=document.querySelector('#status');
 document.querySelector('#search').onclick=async(e)=>{
   e.target.disabled=true;
   try{
-    if(!embedder){status.textContent='Loading embedding model…';embedder=await pipeline('feature-extraction',MODEL,{device:navigator.gpu?'webgpu':'wasm',dtype:'fp32'});vectors=[];for(const d of docs)vectors.push(await vec(d.join(' ')));}
+    if(!embedder){status.textContent='Loading embedding model…';embedder=await pipeline(MODELS.technology.task,MODEL,{device:preferredDevice(),dtype:'fp32'});vectors=[];for(const d of docs)vectors.push(await vec(d.join(' ')));}
     status.textContent='Searching locally…';const qv=await vec(document.querySelector('#q').value);const ranked=docs.map((d,i)=>({d,score:cosine(qv,vectors[i])})).sort((a,b)=>b.score-a.score).slice(0,3);
     document.querySelector('#results').innerHTML=ranked.map(x=>`<div class="result"><strong>${x.d[0]}</strong> <span class="score">${(x.score*100).toFixed(1)}%</span><br>${x.d[1]}</div>`).join('');status.textContent='Done — no remote search service used.';
   }catch(err){status.textContent=`Error: ${err.message}`;}e.target.disabled=false;
