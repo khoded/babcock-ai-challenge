@@ -6,7 +6,7 @@
 - Clone/download this repository.
 - Run `npm install` while internet is available.
 - Start each of the four apps once so the browser can cache remote model files.
-- For laptops that must work offline, stage the model files under each app's `public/models/` path and test with `VITE_MODEL_MODE=local`.
+- For laptops that must work offline, run `npm run download:models` once to stage every model into the shared repo-root `models/` folder, then test with `VITE_MODEL_MODE=local`.
 - Test Chrome or Edge; WebGPU is preferred where available and WASM is the fallback.
 - Test microphone permission for the Health starter.
 - Keep 4 facilitator laptops as fallback — one per group if possible.
