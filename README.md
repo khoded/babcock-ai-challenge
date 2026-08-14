@@ -30,10 +30,12 @@ By default, models are downloaded from Hugging Face on first run and inference h
 Each starter supports a local-only mode by setting:
 
 ```bash
+npm run download:models              # download all models to repo-root models/
 VITE_MODEL_MODE=local npm run dev:finance
 ```
 
-Local mode expects model assets in that app's `public/models/` directory. See [MODEL-SETUP.md](MODEL-SETUP.md).
+Models are downloaded once into a shared `models/` folder at the repo root, and
+every app can access it. See [MODEL-SETUP.md](MODEL-SETUP.md).
 
 ## Team deliverable
 

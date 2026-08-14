@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+
+# Shared model cache downloaded to repo root (see: npm run download:models)
+/models/

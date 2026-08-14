@@ -2,12 +2,18 @@
   "name": "babcock-ai-challenge",
   "private": true,
   "version": "1.0.0",
+  "type": "module",
   "workspaces": ["apps/*"],
   "scripts": {
     "dev:health": "npm --workspace apps/health-voice-journal run dev",
     "dev:finance": "npm --workspace apps/finance-expense-sorter run dev",
     "dev:technology": "npm --workspace apps/technology-offline-helpdesk run dev",
     "dev:sustainability": "npm --workspace apps/sustainability-recycling-assistant run dev",
+    "download:models": "node scripts/download-models.mjs",
+    "download:health": "node scripts/download-models.mjs health",
+    "download:finance": "node scripts/download-models.mjs finance",
+    "download:technology": "node scripts/download-models.mjs technology",
+    "download:sustainability": "node scripts/download-models.mjs sustainability",
     "build": "npm run build --workspaces --if-present"
   }
 }

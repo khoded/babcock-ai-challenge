@@ -22,13 +22,40 @@ Example:
 VITE_MODEL_MODE=local npm run dev:technology
 ```
 
-For local mode, put the matching model repository contents under:
+### Download models once, share across all apps
 
-```text
-apps/<project>/public/models/<model-owner>/<model-name>/
+Instead of staging files per app, download them once into a shared `models/`
+directory at the repo root. Every app's dev server serves that folder at
+`/models/`, so all four starters reuse a single copy.
+
+```bash
+npm run download:models          # all four models
+npm run download:technology      # just one app's model
+# also: download:health / download:finance / download:sustainability
 ```
 
-The app config sets a local model path and disables remote models when `local` is selected.
+This stages files as:
+
+```text
+models/<model-owner>/<model-name>/
+```
+
+which is exactly what `env.localModelPath = '/models/'` + the model id resolves
+to. Files are cached — re-running skips anything already downloaded. The
+`models/` directory is git-ignored.
+
+Then run any app in local mode:
+
+```bash
+VITE_MODEL_MODE=local npm run dev:technology
+```
+
+The app config sets a local model path and disables remote models when `local`
+is selected. In `remote`/`auto` mode a missing local file returns a clean 404 so
+the app transparently falls back to downloading from Hugging Face.
+
+A production `npm run build` copies the shared `models/` folder into the app's
+`dist/models` so the built app stays self-contained.
 
 ## Laptop guidance
 
